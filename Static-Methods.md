@@ -47,3 +47,18 @@ Displays a fill/progress bar, useful for statistics.
 * As is the case in regular math operations, using 0 as an argument for the denominator will result in a crash. Protection measures to prevent this are to be added in future updates.
 * Entering a positive nominator and a negative denominator or vice versa will result in unexpected behavior.
 * Entering a negative nominator and a negative denominator will result in the method working as if they were positive, however this is not recommended.
+
+# promptTool(char*, char*, char*, bool = false, bool = false)
+### Purpose
+Displays a prompt and takes user input. Also contains functionality to refuse erroneous inputs.
+### Arguments
+* Pointer to a character (array): the prompt displayed to the user.
+* Pointer to a character (array): the user's response.
+* Pointer to a character (array): the error message to be displayed in case of undesired inputs.
+* Boolean: determines if the error message is to be displayed and subsequently dismissed by the user, defaults to false.
+* Boolean: determines if the user's input is to be an integer, defaults to false.
+### Usage Specifics:
+* The first and third arguments (prompt and error respectively) must not contain any newlines, doing so will cause undesired formatting behavior. Protections to prevent this are to be added in future updates.
+* The second argument's content (user response) is irrelevant prior to the function's calling, as it will contain the user's response only after the prompt's execution.
+* The fourth argument (error message display) should only be set as true in a second call of the function immediately following a first one. It will trigger the display of an error message and the erasure of the initial prompt, at which point the programmer is expected to repeat the prompt process. This feature is admittedly difficult to understand and experimentation prior to full implementation is highly recommended.
+* If the programmer sets the fifth argument (integer user input) as true, the program will refuse negative integers. This is not originally intended behavior and will be fixed in future updates.
