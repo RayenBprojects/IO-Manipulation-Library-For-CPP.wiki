@@ -52,12 +52,13 @@ Displays a fill/progress bar, useful for statistics.
 ### Purpose
 Displays a prompt and takes user input. Also contains functionality to refuse erroneous inputs.
 ### Arguments
-* Pointer to a character (array): the prompt displayed to the user.
-* Pointer to a character (array): the user's response.
-* Pointer to a character (array): the error message to be displayed in case of undesired inputs.
+* Pointer to a character (array): the prompt displayed to the user, must be 500 characters in size for guaranteed execution.
+* Pointer to a character (array): the user's response, must be 500 characters in size for guaranteed execution.
+* Pointer to a character (array): the error message to be displayed in case of undesired inputs, must be 500 characters in size for guaranteed execution.
 * Boolean: determines if the error message is to be displayed and subsequently dismissed by the user, defaults to false.
 * Boolean: determines if the user's input is to be an integer, defaults to false.
 ### Usage Specifics:
+* User responses longer than 500 characters will cause the function to display an error and repeat the prompt process. However, such an event may still cause memory corruption. Further protections to prevent this are not planned for the near future, and the programmer must consider this limitation.
 * The first and third arguments (prompt and error respectively) must not contain any newlines, doing so will cause undesired formatting behavior. Protections to prevent this are to be added in future updates.
 * The second argument's content (user response) is irrelevant prior to the function's calling, as it will contain the user's response only after the prompt's execution.
 * The fourth argument (error message display) should only be set as true in a second call of the function immediately following a first one. It will trigger the display of an error message and the erasure of the initial prompt, at which point the programmer is expected to repeat the prompt process. This feature is admittedly difficult to understand and experimentation prior to full implementation is highly recommended.
